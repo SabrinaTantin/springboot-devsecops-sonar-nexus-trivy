@@ -1,0 +1,676 @@
+
+Report Summary
+
+┌──────────────────────────────────────┬──────────┬─────────────────┬─────────┐
+│                Target                │   Type   │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+│ springboot-app:latest (ubuntu 26.04) │  ubuntu  │       102       │    -    │
+├──────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+│ app/app.jar                          │   jar    │       46        │    -    │
+├──────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+│ usr/bin/pebble                       │ gobinary │       13        │    -    │
+└──────────────────────────────────────┴──────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+springboot-app:latest (ubuntu 26.04)
+====================================
+Total: 102 (UNKNOWN: 0, LOW: 30, MEDIUM: 72, HIGH: 0, CRITICAL: 0)
+
+┌──────────────────────────┬────────────────┬──────────┬──────────┬──────────────────────────────────┬──────────────────────┬──────────────────────────────────────────────────────────────┐
+│         Library          │ Vulnerability  │ Severity │  Status  │        Installed Version         │    Fixed Version     │                            Title                             │
+├──────────────────────────┼────────────────┼──────────┼──────────┼──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ bsdutils                 │ CVE-2026-27456 │ MEDIUM   │ affected │ 1:2.41.3-3ubuntu2                │                      │ util-linux: TOCTOU in the mount program when setting up loop │
+│                          │                │          │          │                                  │                      │ devices                                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27456                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-3184  │          │          │                                  │                      │ util-linux: util-linux: Access control bypass due to         │
+│                          │                │          │          │                                  │                      │ improper hostname canonicalization                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+├──────────────────────────┼────────────────┤          │          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ curl                     │ CVE-2026-11856 │          │          │ 8.18.0-1ubuntu2.1                │                      │ Successfully using libcurl to do a transfer to a specific    │
+│                          │                │          │          │                                  │                      │ HTTP origin...                                               │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11856                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8925  │          │          │                                  │                      │ The curl logic that works with SASL authentication could end │
+│                          │                │          │          │                                  │                      │ up cleaning...                                               │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8925                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8927  │          │          │                                  │                      │ When reusing a libcurl handle for sequential transfers       │
+│                          │                │          │          │                                  │                      │ driven by environment-variable proxy...                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8927                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-9079  │          │          │                                  │                      │ libcurl had a flaw that when instructed to clear proxy       │
+│                          │                │          │          │                                  │                      │ authentication credentials...                                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-9079                    │
+│                          ├────────────────┼──────────┤          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-10536 │ LOW      │          │                                  │                      │ A use-after-free vulnerability exists in libcurl when an     │
+│                          │                │          │          │                                  │                      │ application configures an HTTP/2...                          │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-10536                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-11352 │          │          │                                  │                      │ An issue in curl's QUIC UDP receive function allows a        │
+│                          │                │          │          │                                  │                      │ malicious HTTP/3...                                          │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11352                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-11564 │          │          │                                  │                      │ libcurl keeps previously used connections in a connection    │
+│                          │                │          │          │                                  │                      │ pool for subsequent transfers...                             │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11564                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-11586 │          │          │                                  │                      │ By default, curl automatically responds to WebSocket PING    │
+│                          │                │          │          │                                  │                      │ frames. Because curl lacks...                                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11586                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-12064 │          │          │                                  │                      │ When a user invokes curl using a schemeless URL combined     │
+│                          │                │          │          │                                  │                      │ with `--proto-default`...                                    │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-12064                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8286  │          │          │                                  │                      │ A vulnerability exists where a new transfer that uses        │
+│                          │                │          │          │                                  │                      │ STARTTLS to upgrade...                                       │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8286                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8458  │          │          │                                  │                      │ libcurl might in some circumstances reuse the wrong          │
+│                          │                │          │          │                                  │                      │ connection when asked to...                                  │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8458                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8924  │          │          │                                  │                      │ A flaw in curl's cookie parsing logic allows a malicious     │
+│                          │                │          │          │                                  │                      │ HTTP server...                                               │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8924                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8926  │          │          │                                  │                      │ When asking curl to use a `.netrc` file to find credentials  │
+│                          │                │          │          │                                  │                      │ and...                                                       │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8926                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-9080  │          │          │                                  │                      │ Calling `curl_easy_pause()` within the event-based           │
+│                          │                │          │          │                                  │                      │ `CURLMOPT_SOCKETFUNCTION` callback triggers a use-after-free │
+│                          │                │          │          │                                  │                      │ vulnerability, where...                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-9080                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-9545  │          │          │                                  │                      │ In this scenario, libcurl first uses a proper HTTP/3 server  │
+│                          │                │          │          │                                  │                      │ for the...                                                   │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-9545                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-9547  │          │          │                                  │                      │ When a libcurl-based application performs transfers via      │
+│                          │                │          │          │                                  │                      │ `SCP://` or `SFTP://` and utilizes...                        │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-9547                    │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libblkid1                │ CVE-2026-27456 │ MEDIUM   │          │ 2.41.3-3ubuntu2                  │                      │ util-linux: TOCTOU in the mount program when setting up loop │
+│                          │                │          │          │                                  │                      │ devices                                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27456                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-3184  │          │          │                                  │                      │ util-linux: util-linux: Access control bypass due to         │
+│                          │                │          │          │                                  │                      │ improper hostname canonicalization                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+├──────────────────────────┼────────────────┤          │          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc-bin                 │ CVE-2026-4046  │          │          │ 2.43-2ubuntu2                    │                      │ glibc: glibc: Denial of Service via iconv() function with    │
+│                          │                │          │          │                                  │                      │ specific character sets...                                   │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4046                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-4437  │          │          │                                  │                      │ glibc: glibc: Incorrect DNS response parsing via crafted DNS │
+│                          │                │          │          │                                  │                      │ server response                                              │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4437                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-4438  │          │          │                                  │                      │ glibc: glibc: Invalid DNS hostname returned via              │
+│                          │                │          │          │                                  │                      │ gethostbyaddr functions                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4438                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-5435  │          │          │                                  │                      │ glibc: glibc: Out-of-bounds write via TSIG record processing │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-5435                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-6238  │          │          │                                  │                      │ glibc: glibc: Application crash or uninitialized memory read │
+│                          │                │          │          │                                  │                      │ via crafted DNS response...                                  │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-6238                    │
+├──────────────────────────┼────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc-gconv-modules-extra │ CVE-2026-4046  │          │          │                                  │                      │ glibc: glibc: Denial of Service via iconv() function with    │
+│                          │                │          │          │                                  │                      │ specific character sets...                                   │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4046                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-4437  │          │          │                                  │                      │ glibc: glibc: Incorrect DNS response parsing via crafted DNS │
+│                          │                │          │          │                                  │                      │ server response                                              │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4437                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-4438  │          │          │                                  │                      │ glibc: glibc: Invalid DNS hostname returned via              │
+│                          │                │          │          │                                  │                      │ gethostbyaddr functions                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4438                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-5435  │          │          │                                  │                      │ glibc: glibc: Out-of-bounds write via TSIG record processing │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-5435                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-6238  │          │          │                                  │                      │ glibc: glibc: Application crash or uninitialized memory read │
+│                          │                │          │          │                                  │                      │ via crafted DNS response...                                  │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-6238                    │
+├──────────────────────────┼────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libc6                    │ CVE-2026-4046  │          │          │                                  │                      │ glibc: glibc: Denial of Service via iconv() function with    │
+│                          │                │          │          │                                  │                      │ specific character sets...                                   │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4046                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-4437  │          │          │                                  │                      │ glibc: glibc: Incorrect DNS response parsing via crafted DNS │
+│                          │                │          │          │                                  │                      │ server response                                              │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4437                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-4438  │          │          │                                  │                      │ glibc: glibc: Invalid DNS hostname returned via              │
+│                          │                │          │          │                                  │                      │ gethostbyaddr functions                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4438                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-5435  │          │          │                                  │                      │ glibc: glibc: Out-of-bounds write via TSIG record processing │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-5435                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-6238  │          │          │                                  │                      │ glibc: glibc: Application crash or uninitialized memory read │
+│                          │                │          │          │                                  │                      │ via crafted DNS response...                                  │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-6238                    │
+├──────────────────────────┼────────────────┤          │          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libcurl4t64              │ CVE-2026-11856 │          │          │ 8.18.0-1ubuntu2.1                │                      │ Successfully using libcurl to do a transfer to a specific    │
+│                          │                │          │          │                                  │                      │ HTTP origin...                                               │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11856                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8925  │          │          │                                  │                      │ The curl logic that works with SASL authentication could end │
+│                          │                │          │          │                                  │                      │ up cleaning...                                               │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8925                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8927  │          │          │                                  │                      │ When reusing a libcurl handle for sequential transfers       │
+│                          │                │          │          │                                  │                      │ driven by environment-variable proxy...                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8927                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-9079  │          │          │                                  │                      │ libcurl had a flaw that when instructed to clear proxy       │
+│                          │                │          │          │                                  │                      │ authentication credentials...                                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-9079                    │
+│                          ├────────────────┼──────────┤          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-10536 │ LOW      │          │                                  │                      │ A use-after-free vulnerability exists in libcurl when an     │
+│                          │                │          │          │                                  │                      │ application configures an HTTP/2...                          │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-10536                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-11352 │          │          │                                  │                      │ An issue in curl's QUIC UDP receive function allows a        │
+│                          │                │          │          │                                  │                      │ malicious HTTP/3...                                          │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11352                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-11564 │          │          │                                  │                      │ libcurl keeps previously used connections in a connection    │
+│                          │                │          │          │                                  │                      │ pool for subsequent transfers...                             │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11564                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-11586 │          │          │                                  │                      │ By default, curl automatically responds to WebSocket PING    │
+│                          │                │          │          │                                  │                      │ frames. Because curl lacks...                                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11586                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-12064 │          │          │                                  │                      │ When a user invokes curl using a schemeless URL combined     │
+│                          │                │          │          │                                  │                      │ with `--proto-default`...                                    │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-12064                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8286  │          │          │                                  │                      │ A vulnerability exists where a new transfer that uses        │
+│                          │                │          │          │                                  │                      │ STARTTLS to upgrade...                                       │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8286                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8458  │          │          │                                  │                      │ libcurl might in some circumstances reuse the wrong          │
+│                          │                │          │          │                                  │                      │ connection when asked to...                                  │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8458                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8924  │          │          │                                  │                      │ A flaw in curl's cookie parsing logic allows a malicious     │
+│                          │                │          │          │                                  │                      │ HTTP server...                                               │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8924                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8926  │          │          │                                  │                      │ When asking curl to use a `.netrc` file to find credentials  │
+│                          │                │          │          │                                  │                      │ and...                                                       │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8926                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-9080  │          │          │                                  │                      │ Calling `curl_easy_pause()` within the event-based           │
+│                          │                │          │          │                                  │                      │ `CURLMOPT_SOCKETFUNCTION` callback triggers a use-after-free │
+│                          │                │          │          │                                  │                      │ vulnerability, where...                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-9080                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-9545  │          │          │                                  │                      │ In this scenario, libcurl first uses a proper HTTP/3 server  │
+│                          │                │          │          │                                  │                      │ for the...                                                   │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-9545                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-9547  │          │          │                                  │                      │ When a libcurl-based application performs transfers via      │
+│                          │                │          │          │                                  │                      │ `SCP://` or `SFTP://` and utilizes...                        │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-9547                    │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libexpat1                │ CVE-2025-66382 │ MEDIUM   │          │ 2.7.4-1                          │                      │ libexpat: libexpat: Denial of service via crafted file       │
+│                          │                │          │          │                                  │                      │ processing                                                   │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2025-66382                   │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libgcrypt20              │ CVE-2024-2236  │ LOW      │          │ 1.12.0-2ubuntu0.1                │                      │ libgcrypt: vulnerable to Marvin Attack                       │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2024-2236                    │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libmount1                │ CVE-2026-27456 │ MEDIUM   │          │ 2.41.3-3ubuntu2                  │                      │ util-linux: TOCTOU in the mount program when setting up loop │
+│                          │                │          │          │                                  │                      │ devices                                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27456                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-3184  │          │          │                                  │                      │ util-linux: util-linux: Access control bypass due to         │
+│                          │                │          │          │                                  │                      │ improper hostname canonicalization                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+├──────────────────────────┼────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsmartcols1            │ CVE-2026-27456 │          │          │                                  │                      │ util-linux: TOCTOU in the mount program when setting up loop │
+│                          │                │          │          │                                  │                      │ devices                                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27456                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-3184  │          │          │                                  │                      │ util-linux: util-linux: Access control bypass due to         │
+│                          │                │          │          │                                  │                      │ improper hostname canonicalization                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+├──────────────────────────┼────────────────┤          ├──────────┼──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsqlite3-0             │ CVE-2026-11822 │          │ fixed    │ 3.46.1-9                         │ 3.46.1-9ubuntu0.1    │ SQLite before 3.53.2 contains memory corruption              │
+│                          │                │          │          │                                  │                      │ vulnerabilities in the ...                                   │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11822                   │
+│                          ├────────────────┤          │          │                                  │                      ├──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-11824 │          │          │                                  │                      │ SQLite before 3.53.2 contains a heap-based buffer overflow   │
+│                          │                │          │          │                                  │                      │ vulnerabili ...                                              │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-11824                   │
+├──────────────────────────┼────────────────┼──────────┼──────────┼──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsystemd0              │ CVE-2026-40228 │ LOW      │ affected │ 259.5-0ubuntu3                   │                      │ systemd: systemd-journald: Unintended output to user         │
+│                          │                │          │          │                                  │                      │ terminals via logger command                                 │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-40228                   │
+├──────────────────────────┤                │          │          │                                  ├──────────────────────┤                                                              │
+│ libudev1                 │                │          │          │                                  │                      │                                                              │
+│                          │                │          │          │                                  │                      │                                                              │
+│                          │                │          │          │                                  │                      │                                                              │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libuuid1                 │ CVE-2026-27456 │ MEDIUM   │          │ 2.41.3-3ubuntu2                  │                      │ util-linux: TOCTOU in the mount program when setting up loop │
+│                          │                │          │          │                                  │                      │ devices                                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27456                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-3184  │          │          │                                  │                      │ util-linux: util-linux: Access control bypass due to         │
+│                          │                │          │          │                                  │                      │ improper hostname canonicalization                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+├──────────────────────────┼────────────────┤          │          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ locales                  │ CVE-2026-4046  │          │          │ 2.43-2ubuntu2                    │                      │ glibc: glibc: Denial of Service via iconv() function with    │
+│                          │                │          │          │                                  │                      │ specific character sets...                                   │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4046                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-4437  │          │          │                                  │                      │ glibc: glibc: Incorrect DNS response parsing via crafted DNS │
+│                          │                │          │          │                                  │                      │ server response                                              │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4437                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-4438  │          │          │                                  │                      │ glibc: glibc: Invalid DNS hostname returned via              │
+│                          │                │          │          │                                  │                      │ gethostbyaddr functions                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-4438                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-5435  │          │          │                                  │                      │ glibc: glibc: Out-of-bounds write via TSIG record processing │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-5435                    │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-6238  │          │          │                                  │                      │ glibc: glibc: Application crash or uninitialized memory read │
+│                          │                │          │          │                                  │                      │ via crafted DNS response...                                  │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-6238                    │
+├──────────────────────────┼────────────────┤          │          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ login                    │ CVE-2026-27456 │          │          │ 1:4.16.0-2+really2.41.3-3ubuntu2 │                      │ util-linux: TOCTOU in the mount program when setting up loop │
+│                          │                │          │          │                                  │                      │ devices                                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27456                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-3184  │          │          │                                  │                      │ util-linux: util-linux: Access control bypass due to         │
+│                          │                │          │          │                                  │                      │ improper hostname canonicalization                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ login.defs               │ CVE-2024-56433 │ LOW      │          │ 1:4.17.4-2ubuntu3                │                      │ shadow-utils: Default subordinate ID configuration in        │
+│                          │                │          │          │                                  │                      │ /etc/login.defs could lead to compromise                     │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2024-56433                   │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ mount                    │ CVE-2026-27456 │ MEDIUM   │          │ 2.41.3-3ubuntu2                  │                      │ util-linux: TOCTOU in the mount program when setting up loop │
+│                          │                │          │          │                                  │                      │ devices                                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27456                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-3184  │          │          │                                  │                      │ util-linux: util-linux: Access control bypass due to         │
+│                          │                │          │          │                                  │                      │ improper hostname canonicalization                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ passwd                   │ CVE-2024-56433 │ LOW      │          │ 1:4.17.4-2ubuntu3                │                      │ shadow-utils: Default subordinate ID configuration in        │
+│                          │                │          │          │                                  │                      │ /etc/login.defs could lead to compromise                     │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2024-56433                   │
+├──────────────────────────┼────────────────┼──────────┼──────────┼──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ perl-base                │ CVE-2026-42496 │ MEDIUM   │ fixed    │ 5.40.1-7build1                   │ 5.40.1-7ubuntu0.1    │ perl-archive-tar: perl-archive-tar: Path traversal via       │
+│                          │                │          │          │                                  │                      │ crafted symlinks allows arbitrary file access                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-42496                   │
+│                          ├────────────────┤          │          │                                  │                      ├──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-8376  │          │          │                                  │                      │ Perl versions through 5.43.10 have a heap buffer overflow    │
+│                          │                │          │          │                                  │                      │ when compili ......                                          │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-8376                    │
+├──────────────────────────┼────────────────┤          ├──────────┼──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ rust-coreutils           │ CVE-2026-35341 │          │ affected │ 0.8.0-0ubuntu3                   │                      │ A vulnerability in uutils coreutils mkfifo allows for the    │
+│                          │                │          │          │                                  │                      │ unauthorized ...                                             │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35341                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35344 │          │          │                                  │                      │ The dd utility in uutils coreutils suppresses errors during  │
+│                          │                │          │          │                                  │                      │ file trunc ......                                            │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35344                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35345 │          │          │                                  │                      │ A vulnerability in the tail utility of uutils coreutils      │
+│                          │                │          │          │                                  │                      │ allows for the...                                            │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35345                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35348 │          │          │                                  │                      │ The sort utility in uutils coreutils is vulnerable to a      │
+│                          │                │          │          │                                  │                      │ process panic...                                             │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35348                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35350 │          │          │                                  │                      │ The cp utility in uutils coreutils fails to properly handle  │
+│                          │                │          │          │                                  │                      │ setuid and...                                                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35350                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35351 │          │          │                                  │                      │ The mv utility in uutils coreutils fails to preserve file    │
+│                          │                │          │          │                                  │                      │ ownership du...                                              │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35351                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35352 │          │          │                                  │                      │ A Time-of-Check to Time-of-Use (TOCTOU) race condition       │
+│                          │                │          │          │                                  │                      │ exists in the m ......                                       │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35352                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35354 │          │          │                                  │                      │ A Time-of-Check to Time-of-Use (TOCTOU) vulnerability exists │
+│                          │                │          │          │                                  │                      │ in the mv ...                                                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35354                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35357 │          │          │                                  │                      │ The cp utility in uutils coreutils is vulnerable to an       │
+│                          │                │          │          │                                  │                      │ information dis...                                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35357                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35359 │          │          │                                  │                      │ A Time-of-Check to Time-of-Use (TOCTOU) vulnerability in the │
+│                          │                │          │          │                                  │                      │ cp utilit ...                                                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35359                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35360 │          │          │                                  │                      │ The touch utility in uutils coreutils is vulnerable to a     │
+│                          │                │          │          │                                  │                      │ Time-of-Check ......                                         │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35360                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35363 │          │          │                                  │                      │ A vulnerability in the rm utility of uutils coreutils allows │
+│                          │                │          │          │                                  │                      │ the bypas...                                                 │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35363                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35364 │          │          │                                  │                      │ A Time-of-Check to Time-of-Use (TOCTOU) race condition       │
+│                          │                │          │          │                                  │                      │ exists in the m ......                                       │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35364                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35367 │          │          │                                  │                      │ The nohup utility in uutils coreutils creates its default    │
+│                          │                │          │          │                                  │                      │ output file, ......                                          │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35367                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35368 │          │          │                                  │                      │ A vulnerability exists in the chroot utility of uutils       │
+│                          │                │          │          │                                  │                      │ coreutils when ...                                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35368                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35370 │          │          │                                  │                      │ The id utility in uutils coreutils miscalculates the groups= │
+│                          │                │          │          │                                  │                      │ section o ......                                             │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35370                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35371 │          │          │                                  │                      │ The id utility in uutils coreutils exhibits incorrect        │
+│                          │                │          │          │                                  │                      │ behavior in its ...                                          │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35371                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35373 │          │          │                                  │                      │ A logic error in the ln utility of uutils coreutils causes   │
+│                          │                │          │          │                                  │                      │ the...                                                       │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35373                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35374 │          │          │                                  │                      │ A Time-of-Check to Time-of-Use (TOCTOU) vulnerability exists │
+│                          │                │          │          │                                  │                      │ in the sp ...                                                │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35374                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-35377 │          │          │                                  │                      │ A logic error in the env utility of uutils coreutils causes  │
+│                          │                │          │          │                                  │                      │ a...                                                         │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-35377                   │
+├──────────────────────────┼────────────────┤          │          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ tar                      │ CVE-2025-45582 │          │          │ 1.35+dfsg-4                      │                      │ tar: Tar path traversal                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2025-45582                   │
+│                          ├────────────────┤          ├──────────┤                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-5704  │          │ fixed    │                                  │ 1.35+dfsg-4ubuntu0.1 │ tar: tar: Hidden file injection via crafted archives         │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-5704                    │
+├──────────────────────────┼────────────────┤          ├──────────┼──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ util-linux               │ CVE-2026-27456 │          │ affected │ 2.41.3-3ubuntu2                  │                      │ util-linux: TOCTOU in the mount program when setting up loop │
+│                          │                │          │          │                                  │                      │ devices                                                      │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27456                   │
+│                          ├────────────────┤          │          │                                  ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                          │ CVE-2026-3184  │          │          │                                  │                      │ util-linux: util-linux: Access control bypass due to         │
+│                          │                │          │          │                                  │                      │ improper hostname canonicalization                           │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+├──────────────────────────┼────────────────┤          │          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ wget                     │ CVE-2021-31879 │          │          │ 1.25.0-2ubuntu4                  │                      │ wget: authorization header disclosure on redirect            │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2021-31879                   │
+├──────────────────────────┼────────────────┼──────────┤          ├──────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ zlib1g                   │ CVE-2026-27171 │ LOW      │          │ 1:1.3.dfsg+really1.3.1-1ubuntu3  │                      │ zlib: zlib: Denial of Service via infinite loop in CRC32     │
+│                          │                │          │          │                                  │                      │ combine functions...                                         │
+│                          │                │          │          │                                  │                      │ https://avd.aquasec.com/nvd/cve-2026-27171                   │
+└──────────────────────────┴────────────────┴──────────┴──────────┴──────────────────────────────────┴──────────────────────┴──────────────────────────────────────────────────────────────┘
+
+Java (jar)
+==========
+Total: 46 (UNKNOWN: 0, LOW: 10, MEDIUM: 14, HIGH: 18, CRITICAL: 4)
+
+┌───────────────────────────────────────────────────────┬─────────────────────┬──────────┬────────┬───────────────────┬───────────────────────────┬──────────────────────────────────────────────────────────────┐
+│                        Library                        │    Vulnerability    │ Severity │ Status │ Installed Version │       Fixed Version       │                            Title                             │
+├───────────────────────────────────────────────────────┼─────────────────────┼──────────┼────────┼───────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ ch.qos.logback:logback-core (app.jar)                 │ CVE-2024-12798      │ MEDIUM   │ fixed  │ 1.5.11            │ 1.5.13, 1.3.15            │ logback-core: arbitrary code execution via                   │
+│                                                       │                     │          │        │                   │                           │ JaninoEventEvaluator                                         │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2024-12798                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-11226      │          │        │                   │ 1.5.19, 1.3.16            │ ch.qos.logback/logback-core: Conditional abitrary code       │
+│                                                       │                     │          │        │                   │                           │ execution in logback-core                                    │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-11226                   │
+│                                                       ├─────────────────────┼──────────┤        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2024-12801      │ LOW      │        │                   │ 1.5.13, 1.3.15            │ logback-core: SaxEventRecorder vulnerable to Server-Side     │
+│                                                       │                     │          │        │                   │                           │ Request Forgery (SSRF) attacks                               │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2024-12801                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-1225       │          │        │                   │ 1.5.25                    │ ch.qos.logback/logback-core: Malicious logback.xml           │
+│                                                       │                     │          │        │                   │                           │ configuration file allows instantiation of arbitrary classes │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-1225                    │
+├───────────────────────────────────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ com.fasterxml.jackson.core:jackson-core (app.jar)     │ GHSA-72hv-8253-57qq │ MEDIUM   │        │ 2.17.2            │ 2.21.1, 2.18.6            │ jackson-core: Number Length Constraint Bypass in Async       │
+│                                                       │                     │          │        │                   │                           │ Parser Leads to Potential DoS...                             │
+│                                                       │                     │          │        │                   │                           │ https://github.com/advisories/GHSA-72hv-8253-57qq            │
+├───────────────────────────────────────────────────────┼─────────────────────┼──────────┤        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ com.fasterxml.jackson.core:jackson-databind (app.jar) │ CVE-2026-54512      │ HIGH     │        │                   │ 2.18.8, 3.1.4, 2.21.4     │ jackson-databind contains the general-purpose data-binding   │
+│                                                       │                     │          │        │                   │                           │ functionali ...                                              │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-54512                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-54513      │          │        │                   │ 2.18.8, 2.21.4, 3.1.4     │ jackson-databind: Jackson-databind: Security bypass allows   │
+│                                                       │                     │          │        │                   │                           │ arbitrary code execution                                     │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-54513                   │
+│                                                       ├─────────────────────┼──────────┤        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-54514      │ MEDIUM   │        │                   │                           │ jackson-databind contains the general-purpose data-binding   │
+│                                                       │                     │          │        │                   │                           │ functionali ...                                              │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-54514                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-54515      │          │        │                   │ 3.1.4, 2.18.9, 2.21.5     │ jackson-databind contains the general-purpose data-binding   │
+│                                                       │                     │          │        │                   │                           │ functionali ...                                              │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-54515                   │
+├───────────────────────────────────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.tomcat.embed:tomcat-embed-core (app.jar)   │ CVE-2025-24813      │ CRITICAL │        │ 10.1.31           │ 11.0.3, 10.1.35, 9.0.99   │ tomcat: Potential RCE and/or information disclosure and/or   │
+│                                                       │                     │          │        │                   │                           │ information corruption with partial PUT...                   │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-24813                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-41293      │          │        │                   │ 9.0.118, 10.1.55, 11.0.22 │ tomcat-coyote: Apache Tomcat: HTTP/2 request headers not     │
+│                                                       │                     │          │        │                   │                           │ validated                                                    │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-41293                   │
+│                                                       ├─────────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-43512      │          │        │                   │                           │ tomcat-coyote: Apache Tomcat: Authentication bypass via      │
+│                                                       │                     │          │        │                   │                           │ digest authentication                                        │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-43512                   │
+│                                                       ├─────────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-43515      │          │        │                   │                           │ tomcat-coyote: tomcat: Improper Authorization allows         │
+│                                                       │                     │          │        │                   │                           │ security bypass                                              │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-43515                   │
+│                                                       ├─────────────────────┼──────────┤        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2024-50379      │ HIGH     │        │                   │ 11.0.2, 10.1.34, 9.0.98   │ tomcat: RCE due to TOCTOU issue in JSP compilation           │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2024-50379                   │
+│                                                       ├─────────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2024-56337      │          │        │                   │                           │ tomcat: Incomplete fix for CVE-2024-50379 - RCE due to       │
+│                                                       │                     │          │        │                   │                           │ TOCTOU issue in...                                           │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2024-56337                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-48988      │          │        │                   │ 11.0.8, 10.1.42, 9.0.106  │ tomcat: Apache Tomcat DoS in multipart upload                │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-48988                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-48989      │          │        │                   │ 11.0.10, 10.1.44, 9.0.108 │ tomcat: http/2 "MadeYouReset" DoS attack through HTTP/2      │
+│                                                       │                     │          │        │                   │                           │ control frames                                               │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-48989                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-52520      │          │        │                   │ 11.0.9, 10.1.43, 9.0.107  │ tomcat: Apache Tomcat denial of service                      │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-52520                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-53506      │          │        │                   │ 9.0.107, 10.1.43, 11.0.9  │ tomcat: Apache Tomcat denial of service                      │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-53506                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-55752      │          │        │                   │ 11.0.11, 10.1.45, 9.0.109 │ tomcat: org.apache.tomcat/tomcat-catalina: Apache Tomcat:    │
+│                                                       │                     │          │        │                   │                           │ Directory traversal via rewrite with possible RCE            │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-55752                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-24734      │          │        │                   │ 11.0.18, 10.1.52, 9.0.115 │ tomcat: Apache Tomcat: Certificate revocation bypass due to  │
+│                                                       │                     │          │        │                   │                           │ improper OCSP response validation...                         │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-24734                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-24880      │          │        │                   │ 9.0.116, 10.1.52, 11.0.20 │ Apache Tomcat: Apache Tomcat: HTTP Request/Response          │
+│                                                       │                     │          │        │                   │                           │ Smuggling via invalid chunk extension                        │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-24880                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-34483      │          │        │                   │ 9.0.116, 10.1.54, 11.0.21 │ Apache Tomcat: Apache Tomcat: Information disclosure due to  │
+│                                                       │                     │          │        │                   │                           │ improper encoding in JsonAccessLogValve...                   │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-34483                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-41284      │          │        │                   │ 9.0.118, 10.1.55, 11.0.22 │ Allocation of Resources Without Limits or Throttling         │
+│                                                       │                     │          │        │                   │                           │ vulnerability in ...                                         │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-41284                   │
+│                                                       ├─────────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-42498      │          │        │                   │                           │ tomcat-coyote: Apache Tomcat: Information disclosure due to  │
+│                                                       │                     │          │        │                   │                           │ HTTP Authentication Header exposure during...                │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-42498                   │
+│                                                       ├─────────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-43513      │          │        │                   │                           │ tomcat-catalina: Apache Tomcat: Improper Handling of Case    │
+│                                                       │                     │          │        │                   │                           │ Sensitivity in LockOutRealm                                  │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-43513                   │
+│                                                       ├─────────────────────┼──────────┤        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-31650      │ MEDIUM   │        │                   │ 9.0.104, 10.1.40, 11.0.6  │ tomcat: Apache Tomcat: DoS via malformed HTTP/2              │
+│                                                       │                     │          │        │                   │                           │ PRIORITY_UPDATE frame                                        │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-31650                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-49124      │          │        │                   │ 11.0.8, 10.1.42, 9.0.106  │ Apache Tomcat installer for Windows has an untrusted search  │
+│                                                       │                     │          │        │                   │                           │ path vulnerability                                           │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-49124                   │
+│                                                       ├─────────────────────┤          │        │                   │                           ├──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-49125      │          │        │                   │                           │ tomcat: Apache Tomcat: Security constraint bypass for        │
+│                                                       │                     │          │        │                   │                           │ pre/post-resources                                           │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-49125                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-66614      │          │        │                   │ 11.0.15, 10.1.50, 9.0.113 │ tomcat: Client certificate verification bypass due to        │
+│                                                       │                     │          │        │                   │                           │ virtual host mapping                                         │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-66614                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-25854      │          │        │                   │ 9.0.116, 10.1.53, 11.0.20 │ Apache Tomcat: Apache Tomcat: Open Redirect vulnerability    │
+│                                                       │                     │          │        │                   │                           │ via LoadBalancerDrainingValve                                │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-25854                   │
+│                                                       ├─────────────────────┼──────────┤        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-31651      │ LOW      │        │                   │ 9.0.104, 10.1.40, 11.0.6  │ tomcat: Apache Tomcat: Bypass of rules in Rewrite Valve      │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-31651                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-46701      │          │        │                   │ 9.0.105, 10.1.41, 11.0.7  │ tomcat: Apache Tomcat: Security constraint bypass for CGI    │
+│                                                       │                     │          │        │                   │                           │ scripts                                                      │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-46701                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-55754      │          │        │                   │ 11.0.11, 10.1.45, 9.0.109 │ org.apache.tomcat/tomcat-juli: tomcat: Apache Tomcat:        │
+│                                                       │                     │          │        │                   │                           │ console manipulation                                         │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-55754                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2025-61795      │          │        │                   │ 11.0.12, 10.1.47, 9.0.110 │ tomcat: org.apache.tomcat/tomcat-catalina: Apache Tomcat:    │
+│                                                       │                     │          │        │                   │                           │ Denial of service                                            │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-61795                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-43514      │          │        │                   │ 9.0.118, 10.1.55, 11.0.22 │ tomcat-coyote: Apache Tomcat: Information disclosure via AJP │
+│                                                       │                     │          │        │                   │                           │ secret timing discrepancy                                    │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-43514                   │
+├───────────────────────────────────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework.boot:spring-boot (app.jar)        │ CVE-2025-22235      │ HIGH     │        │ 3.3.5             │ 3.3.11, 3.4.5             │ org.springframework.boot/spring-boot: Spring Boot            │
+│                                                       │                     │          │        │                   │                           │ EndpointRequest.to() creates wrong matcher if actuator       │
+│                                                       │                     │          │        │                   │                           │ endpoint is not...                                           │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-22235                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-40973      │          │        │                   │ 4.0.6, 3.5.14             │ Spring Boot: Spring Boot: Arbitrary Code Execution and       │
+│                                                       │                     │          │        │                   │                           │ Session Hijacking via predictable...                         │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-40973                   │
+├───────────────────────────────────────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-context (app.jar)          │ CVE-2025-22233      │ LOW      │        │ 6.1.14            │ 6.2.7, 6.1.20             │ CVE-2024-38820 ensured Locale-independent, lowercase         │
+│                                                       │                     │          │        │                   │                           │ conversion for bo ...                                        │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-22233                   │
+├───────────────────────────────────────────────────────┼─────────────────────┼──────────┤        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-core (app.jar)             │ CVE-2025-41249      │ HIGH     │        │                   │ 6.2.11                    │ org.springframework/spring-core: Spring Framework Annotation │
+│                                                       │                     │          │        │                   │                           │ Detection Vulnerability                                      │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-41249                   │
+├───────────────────────────────────────────────────────┼─────────────────────┼──────────┤        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-web (app.jar)              │ CVE-2025-41234      │ MEDIUM   │        │                   │ 6.2.8, 6.1.21             │ springframework: Reflected download attack in Spring         │
+│                                                       │                     │          │        │                   │                           │ Framework with non-ASCII headers                             │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-41234                   │
+├───────────────────────────────────────────────────────┼─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-webmvc (app.jar)           │ CVE-2025-41242      │          │        │                   │ 6.2.10                    │ org.springframework/spring-webmvc: Spring Framework MVC path │
+│                                                       │                     │          │        │                   │                           │ traversal vulnerability                                      │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2025-41242                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-22737      │          │        │                   │ 7.0.6, 6.2.17             │ Spring Framework: Spring Framework: Information disclosure   │
+│                                                       │                     │          │        │                   │                           │ via Java scripting engine enabled template...                │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-22737                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-22745      │          │        │                   │ 7.0.7, 6.2.18             │ spring-webflux: Spring MVC and Spring WebFlux: Denial of     │
+│                                                       │                     │          │        │                   │                           │ Service via slow static...                                   │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-22745                   │
+│                                                       ├─────────────────────┼──────────┤        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-22735      │ LOW      │        │                   │ 7.0.6, 6.2.17             │ org.springframework/spring-webmvc:                           │
+│                                                       │                     │          │        │                   │                           │ org.springframework/spring-webflux: Spring MVC and WebFlux:  │
+│                                                       │                     │          │        │                   │                           │ Stream corruption vulnerability when using Server-Sent...    │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-22735                   │
+│                                                       ├─────────────────────┤          │        │                   ├───────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                       │ CVE-2026-22741      │          │        │                   │ 7.0.7, 6.2.18             │ Spring MVC: Spring WebFlux: Spring MVC and Spring WebFlux:   │
+│                                                       │                     │          │        │                   │                           │ Denial of Service...                                         │
+│                                                       │                     │          │        │                   │                           │ https://avd.aquasec.com/nvd/cve-2026-22741                   │
+└───────────────────────────────────────────────────────┴─────────────────────┴──────────┴────────┴───────────────────┴───────────────────────────┴──────────────────────────────────────────────────────────────┘
+
+usr/bin/pebble (gobinary)
+=========================
+Total: 13 (UNKNOWN: 1, LOW: 0, MEDIUM: 4, HIGH: 8, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │  Fixed Version  │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-25680 │ HIGH     │ fixed  │ v0.40.0           │ 0.55.0          │ Parsing arbitrary HTML can consume excessive CPU time,       │
+│                  │                │          │        │                   │                 │ possibly leadin ...                                          │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-25680                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-25681 │          │        │                   │                 │ Parsing arbitrary HTML which is then rendered using Render   │
+│                  │                │          │        │                   │                 │ can result ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-25681                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-27136 │          │        │                   │                 │ Parsing arbitrary HTML which is then rendered using Render   │
+│                  │                │          │        │                   │                 │ can result ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-27136                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-33814 │          │        │                   │ 0.53.0          │ net/http/internal/http2: golang: golang.org/x/net: Go        │
+│                  │                │          │        │                   │                 │ HTTP/2: Denial of Service via malformed                      │
+│                  │                │          │        │                   │                 │ SETTINGS_MAX_FRAME_SIZE frame...                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-33814                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-39821 │          │        │                   │ 0.55.0          │ golang.org/x/net/idna: golang: golang.org/x/net/idna:        │
+│                  │                │          │        │                   │                 │ Privilege escalation via incorrect Punycode label processing │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-39821                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-42502 │          │        │                   │                 │ Parsing arbitrary HTML which is then rendered using Render   │
+│                  │                │          │        │                   │                 │ can result ...                                               │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-42502                   │
+│                  ├────────────────┼──────────┤        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2025-47911 │ MEDIUM   │        │                   │ 0.45.0          │ golang.org/x/net/html: Quadratic parsing complexity in       │
+│                  │                │          │        │                   │                 │ golang.org/x/net/html                                        │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2025-47911                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2025-58190 │          │        │                   │                 │ golang.org/x/net/html: Infinite parsing loop in              │
+│                  │                │          │        │                   │                 │ golang.org/x/net                                             │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2025-58190                   │
+│                  ├────────────────┤          │        │                   ├─────────────────┼──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-42506 │          │        │                   │ 0.55.0          │ golang.org/x/net/html: golang.org/x/net/html: Cross-Site     │
+│                  │                │          │        │                   │                 │ Scripting (XSS) via arbitrary HTML parsing                   │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-42506                   │
+├──────────────────┼────────────────┼──────────┤        ├───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/sys │ CVE-2026-39824 │ UNKNOWN  │        │ v0.33.0           │ 0.44.0          │ Invoking integer overflow in NewNTUnicodeString in           │
+│                  │                │          │        │                   │                 │ golang.org/x/sys/windows                                     │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-39824                   │
+├──────────────────┼────────────────┼──────────┤        ├───────────────────┼─────────────────┼──────────────────────────────────────────────────────────────┤
+│ stdlib           │ CVE-2026-27145 │ HIGH     │        │ v1.26.3           │ 1.25.11, 1.26.4 │ crypto/x509: golang: golang crypto/x509: Denial of Service   │
+│                  │                │          │        │                   │                 │ via excessive processing of DNS...                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-27145                   │
+│                  ├────────────────┤          │        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-42504 │          │        │                   │                 │ Decoding a maliciously-crafted MIME header containing many   │
+│                  │                │          │        │                   │                 │ invalid enc ...                                              │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-42504                   │
+│                  ├────────────────┼──────────┤        │                   │                 ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-42507 │ MEDIUM   │        │                   │                 │ net/textproto: golang: Golang net/textproto: Misleading      │
+│                  │                │          │        │                   │                 │ error messages via input injection                           │
+│                  │                │          │        │                   │                 │ https://avd.aquasec.com/nvd/cve-2026-42507                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴─────────────────┴──────────────────────────────────────────────────────────────┘
